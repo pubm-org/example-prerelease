@@ -51,7 +51,7 @@ jobs:
 
       - name: Verify deployment
         run: |
-          sleep 30
+          sleep 60
           npm view @pubm-test/prerelease@${{ env.VERSION }}
 
       - name: Verify dist-tag

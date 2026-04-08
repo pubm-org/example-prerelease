@@ -1,0 +1,7 @@
+{
+  "name": "@pubm-test/prerelease",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "license": "MIT"
+}

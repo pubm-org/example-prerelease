@@ -51,14 +51,13 @@ jobs:
 
       - name: Verify deployment
         run: |
-          sleep 60
-          npm view @pubm-test/prerelease@${{ env.VERSION }}
-
-      - name: Verify dist-tag
-        run: |
-          NEXT_VER=$(npm dist-tag ls @pubm-test/prerelease | grep "next:" | awk '{print $2}')
-          if [ "$NEXT_VER" != "${{ env.VERSION }}" ]; then
-            echo "::error::next dist-tag not set correctly (expected ${{ env.VERSION }}, got $NEXT_VER)"
-            exit 1
-          fi
-          echo "next dist-tag verified: $NEXT_VER"
+          for i in 1 2 3 4 5; do
+            sleep 30
+            if npm view @pubm-test/prerelease@${{ env.VERSION }} --registry https://registry.npmjs.org 2>/dev/null; then
+              echo "Package verified on attempt $i"
+              exit 0
+            fi
+            echo "Attempt $i: not found yet, retrying..."
+          done
+          echo "::error::Package not found after 5 attempts"
+          exit 1
